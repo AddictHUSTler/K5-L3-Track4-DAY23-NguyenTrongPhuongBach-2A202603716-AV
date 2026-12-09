@@ -11,3 +11,4 @@ time,command,solution_sha,outcome
 2026-12-09T11:30:35+07:00,D,7e1ceb4cc9e6,ok; tuning; r2
 2026-12-09T11:30:58+07:00,D,7e1ceb4cc9e6,ok; tuning; r4
 2026-12-09T11:31:38+07:00,D,573a66d2224b,ok; tuning; oru
+2026-12-09T11:33:20+07:00,D --final,573a66d2224b,ok; oru
