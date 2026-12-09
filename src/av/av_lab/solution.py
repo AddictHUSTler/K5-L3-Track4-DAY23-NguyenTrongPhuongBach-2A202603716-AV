@@ -169,8 +169,18 @@ def lifecycle_step(track, matched, n_init=3, max_age=10):
       "confirmed" bị xoá khi ``time_since_update > max_age``.
     """
     # >>> TODO 5
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("TODO 5")
+    if track["state"] == "deleted":
+        return track
+    if matched:
+        track["hits"] += 1
+        track["time_since_update"] = 0
+        if track["state"] == "tentative" and track["hits"] >= n_init:
+            track["state"] = "confirmed"
+    else:
+        track["time_since_update"] += 1
+        if track["state"] == "tentative" or track["time_since_update"] > max_age:
+            track["state"] = "deleted"
+    return track
     # <<< TODO 5
 
 
@@ -191,8 +201,24 @@ def two_stage_associate(cost_fn, track_idx, det_scores, high=0.5, low=0.1, metho
         ``(matches, unmatched_tracks, unmatched_high_dets)`` theo chỉ số gốc.
     """
     # >>> TODO 6
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("TODO 6")
+    scores = np.asarray(det_scores, float)
+    tracks = [int(t) for t in track_idx]
+    high_dets = [int(j) for j in np.nonzero(scores >= high)[0]]
+    low_dets = [int(j) for j in np.nonzero((scores >= low) & (scores < high))[0]]
+
+    matches = []
+    left_tracks = tracks
+    free_high = high_dets
+    if tracks and high_dets:
+        m1, ur1, uc1 = associate(cost_fn(tracks, high_dets), method, gate_1)
+        matches += [(tracks[r], high_dets[c]) for r, c in m1]
+        left_tracks = [tracks[r] for r in ur1]
+        free_high = [high_dets[c] for c in uc1]
+    if left_tracks and low_dets:
+        m2, ur2, _ = associate(cost_fn(left_tracks, low_dets), method, gate_2)
+        matches += [(left_tracks[r], low_dets[c]) for r, c in m2]
+        left_tracks = [left_tracks[r] for r in ur2]
+    return sorted(matches), sorted(left_tracks), sorted(free_high)
     # <<< TODO 6
 
 
