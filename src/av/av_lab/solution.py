@@ -93,8 +93,22 @@ def mahalanobis_cost(xs, Ps, zs, Rs, gate=9.21, H=H_POS):
         (T, D) cost.
     """
     # >>> TODO 3
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("TODO 3")
+    xs = np.asarray(xs, float).reshape(-1, 4)
+    Ps = np.asarray(Ps, float).reshape(-1, 4, 4)
+    zs = np.asarray(zs, float).reshape(-1, 2)
+    Rs = np.asarray(Rs, float).reshape(-1, 2, 2)
+    H = np.asarray(H, float)
+    T, D = len(xs), len(zs)
+    cost = np.full((T, D), INF_COST)
+    for i in range(T):
+        zp = H @ xs[i]
+        HPH = H @ Ps[i] @ H.T
+        for j in range(D):
+            y = zs[j] - zp
+            d2 = float(y @ np.linalg.solve(HPH + Rs[j], y))
+            if d2 <= gate:
+                cost[i, j] = d2
+    return cost
     # <<< TODO 3
 
 
@@ -115,8 +129,32 @@ def associate(cost, method="hungarian", max_cost=INF_COST / 2):
     """
     from day23_common.assign import linear_sum_assignment
     # >>> TODO 4
-    # Viết lời giải của bạn ở đây.
-    raise NotImplementedError("TODO 4")
+    cost = np.asarray(cost, float)
+    n_rows, n_cols = cost.shape if cost.ndim == 2 else (0, 0)
+    matches = []
+    if n_rows and n_cols:
+        if method == "hungarian":
+            c = np.where(cost > max_cost, INF_COST, cost)
+            rows, cols = linear_sum_assignment(c)
+            matches = [(int(r), int(k)) for r, k in zip(rows, cols) if cost[r, k] <= max_cost]
+        elif method == "greedy":
+            order = np.argsort(cost, axis=None, kind="stable")
+            used_r, used_c = set(), set()
+            for flat in order:
+                r, k = divmod(int(flat), n_cols)
+                if cost[r, k] > max_cost:
+                    break
+                if r in used_r or k in used_c:
+                    continue
+                matches.append((r, k))
+                used_r.add(r)
+                used_c.add(k)
+        else:
+            raise ValueError(f"unknown method {method!r}")
+    matches.sort()
+    mr = {r for r, _ in matches}
+    mc = {k for _, k in matches}
+    return (matches, [r for r in range(n_rows) if r not in mr], [k for k in range(n_cols) if k not in mc])
     # <<< TODO 4
 
 
