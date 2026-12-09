@@ -5,3 +5,5 @@ time,command,solution_sha,outcome
 2026-12-09T11:28:51+07:00,B,7e1ceb4cc9e6,ok; lần 1; chọn + ByteTrack 2 tầng
 2026-12-09T11:29:00+07:00,predict C,7e1ceb4cc9e6,ok
 2026-12-09T11:29:34+07:00,C,7e1ceb4cc9e6,ok; lần 1; chọn n_init 1 · max_age 10
+2026-12-09T11:29:43+07:00,diagnose tuning,7e1ceb4cc9e6,ok; cấu hình C
+2026-12-09T11:29:54+07:00,view tuning3,7e1ceb4cc9e6,ok
