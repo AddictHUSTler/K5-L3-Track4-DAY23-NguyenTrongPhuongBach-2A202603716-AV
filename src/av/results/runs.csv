@@ -1,3 +1,5 @@
 time,command,solution_sha,outcome
 2026-12-09T11:26:55+07:00,predict A,1627f0e0154e,ok
 2026-12-09T11:27:35+07:00,A,1627f0e0154e,ok; lần 1; chọn σa 8 · σR×3
+2026-12-09T11:27:53+07:00,predict B,7e1ceb4cc9e6,ok
+2026-12-09T11:28:51+07:00,B,7e1ceb4cc9e6,ok; lần 1; chọn + ByteTrack 2 tầng
